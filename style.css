@@ -1142,3 +1142,17 @@ button {
     transform: none;
   }
 }
+
+/* LOADER BACKUP FIX */
+
+.loader {
+  animation: loaderFailsafe 0.6s ease 3s forwards;
+}
+
+@keyframes loaderFailsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}

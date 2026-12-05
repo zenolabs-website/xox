@@ -1,14 +1,25 @@
 
+
 // NOIR MOTORS — JavaScript
 
-// Loading animation
+// Fixed loading animation
 const loader = document.getElementById('loader');
 
-window.addEventListener('load', () => {
-  setTimeout(() => {
+function hideLoader() {
+  if (loader) {
     loader.classList.add('done');
-  }, 650);
-});
+  }
+}
+
+if (document.readyState === 'complete') {
+  setTimeout(hideLoader, 700);
+} else {
+  window.addEventListener('load', () => {
+    setTimeout(hideLoader, 700);
+  }, { once: true });
+}
+
+setTimeout(hideLoader, 3500);
 
 // Mobile navigation
 const menuToggle = document.querySelector('.menu-toggle');
